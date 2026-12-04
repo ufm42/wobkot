@@ -4,7 +4,7 @@ Updated userland to use newer JSC bugs.
 
 | Console | Supported firmwares |
 |:---------:|:---------------------:|
-| PS4 | 9.00 - 12.02 |
+| PS4 | 9.00 - 14.02 |
 | PS5 | 3.00 - 13.60 |
 
 # How to use
@@ -24,6 +24,7 @@ Updated userland to use newer JSC bugs.
 - [PS4-webkit-exploit-6.XX](https://github.com/synacktiv/PS4-webkit-exploit-6.XX)
 - [slopkit](https://github.com/jordyidk/slopkit)
 - [Relapse-Exploit](https://github.com/ntfargo/Relapse-Exploit)
+- [afterglow-web](https://github.com/well0nez/afterglow-web)
 
 # Credits
 
@@ -41,3 +42,4 @@ Special thanks to:
 - ChendoChap
 - sonic-iso
 - SISTRo
+- m0zz
