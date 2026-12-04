@@ -148,6 +148,56 @@ async function post_jailbreak() {
   mem.free(pthread_addr_addr);
   mem.free(payload_args);
   mem.free(ret_addr);
+
+  await send_payload_manager();
+}
+
+async function send_payload_manager() {
+  const payload = await load_file('src/ps5/pldmgr.elf');
+  const header = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+  if (payload.length < 0x1000 || header.getUint32(0, true) !== 0x464c457f) {
+    throw new Error('pldmgr.elf is not an ELF');
+  }
+
+  const address = mem.alloc(16);
+  const socket_address = new Uint8Array(ArrayBuffer.from(address, 16));
+  socket_address.set([16, 2, 0x23, 0x3d, 127, 0, 0, 1]);
+  const connect = new NativeFunction(0x62, 'number');
+  let fd = -1;
+
+  try {
+    for (let attempt = 0; attempt < 40; attempt++) {
+      fd = fn.socket.invoke(2, 1, 0);
+      if (fd < 0) {
+        throw new SyscallError('Unable to create elfldr socket');
+      }
+      if (connect.invoke(fd, address, 16) === 0) {
+        break;
+      }
+      fn.close.invoke(fd);
+      fd = -1;
+      await sleep(250);
+    }
+
+    if (fd < 0) {
+      throw new Error('elfldr is not listening on port 9021');
+    }
+
+    logger.info('Sending pldmgr.elf to elfldr...');
+    const payload_address = payload.buffer.data().add(payload.byteOffset);
+    for (let offset = 0; offset < payload.length;) {
+      const length = Math.min(0x10000, payload.length - offset);
+      const written = fn.write.invoke(fd, payload_address.add(offset), length).i;
+      if (written <= 0 || written > length) {
+        throw new Error(`pldmgr.elf socket write failed (${written})`);
+      }
+      offset += written;
+    }
+    logger.info('pldmgr.elf sent');
+  } finally {
+    if (fd >= 0) fn.close.invoke(fd);
+    mem.free(address);
+  }
 }
 
 const impl_map = {
