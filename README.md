@@ -18,7 +18,7 @@
 
 2. Start the host:
    ```bash
-   py host.py
+   python host.py
    ```
 
 3. Open the console's web browser and navigate to:
