@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html manifest="Cache.manifest">
   <head>
     <style>
       html,
@@ -20,6 +20,15 @@
         color: #c1c2c5;
       }
     </style>
+    <script>
+      // Start the cache page when this host has no offline cache yet.
+      if (
+        window.applicationCache &&
+        window.applicationCache.status === window.applicationCache.UNCACHED
+      ) {
+        window.location.replace("cache.html");
+      }
+    </script>
     <script src="src/main.js" defer></script>
     <title>wobkot</title>
   </head>
