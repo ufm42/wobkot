@@ -1,0 +1,140 @@
+<!doctype html>
+<html manifest="Cache.manifest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wobkot - cache</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: #131416;
+      color: #c1c2c5;
+      font-family: "Lucida Console", "Courier New", "Menlo", monospace;
+    }
+    #console {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .dim { color: #777b82; }
+    .ok { color: #9acb9a; }
+    .warn { color: #d6b36a; }
+    .error { color: #d98282; }
+  </style>
+</head>
+<body>
+<pre id="console"><span class="dim">[WOBKOT] Initializing offline cache...</span>
+</pre>
+
+<script>
+(function () {
+  var app = window.applicationCache;
+  var output = document.getElementById("console");
+  var progress = 0;
+  var finished = false;
+  var barWidth = 30;
+
+  function line(message, className) {
+    var span = document.createElement("span");
+    if (className) span.className = className;
+    span.textContent = message + "\n";
+    output.appendChild(span);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function drawProgress(value, loaded, total) {
+    progress = Math.max(0, Math.min(100, value));
+    var filled = Math.floor((progress / 100) * barWidth);
+    var bar = "[" + "=".repeat(filled) + " ".repeat(barWidth - filled) + "]";
+    line("[CACHE] " + bar + " " + progress + "%" +
+      (typeof loaded === "number" && typeof total === "number"
+        ? " (" + loaded + "/" + total + " files)" : ""));
+  }
+
+  function finish(message, detail) {
+    if (finished) return;
+    finished = true;
+    drawProgress(100);
+    line("[ OK ] " + message, "ok");
+    if (detail) line("[INFO] " + detail, "dim");
+    line("[WOBKOT] Returning to the main host...", "dim");
+    window.setTimeout(function () {
+      window.location.replace("index.html");
+    }, 1000);
+  }
+
+  if (!app) {
+    line("[ERROR] ApplicationCache is not supported by this browser.", "error");
+    return;
+  }
+
+  app.addEventListener("checking", function () {
+    line("[INFO] Checking cache manifest...");
+  }, false);
+
+  app.addEventListener("downloading", function () {
+    line("[INFO] Downloading host files...");
+    drawProgress(0, 0, 0);
+  }, false);
+
+  app.addEventListener("progress", function (event) {
+    var total = event.total || 0;
+    var loaded = event.loaded || 0;
+    var value = total ? Math.floor((loaded / total) * 100) : 0;
+    drawProgress(value, loaded, total);
+  }, false);
+
+  app.addEventListener("cached", function () {
+    finish("Offline cache created successfully.", "All listed resources have been cached.");
+  }, false);
+
+  app.addEventListener("updateready", function () {
+    try { app.swapCache(); } catch (error) {}
+    finish("Offline cache updated successfully.", "The updated host is ready.");
+  }, false);
+
+  app.addEventListener("noupdate", function () {
+    finish("Cache is already up to date.", "No new manifest version was found.");
+  }, false);
+
+  app.addEventListener("error", function () {
+    if (app.status !== app.UNCACHED) {
+      finish("Existing offline cache will be used.", "The update could not be completed; continuing with the saved cache.");
+    } else {
+      line("[ERROR] Cache download failed.", "error");
+      line("[ERROR] Check the manifest and confirm every listed file exists on the host.", "error");
+    }
+  }, false);
+
+  app.addEventListener("obsolete", function () {
+    line("[ERROR] The cache manifest is obsolete.", "error");
+  }, false);
+
+  if (window.location.search.indexOf("update=1") !== -1) {
+    line("[INFO] Forced cache update requested.");
+    window.setTimeout(function () {
+      try {
+        app.update();
+      } catch (error) {
+        line("[ERROR] " + String(error), "error");
+      }
+    }, 300);
+  } else if (app.status === app.IDLE) {
+    finish("Offline cache is ready.", "Using the previously saved host files.");
+  } else if (app.status === app.UPDATEREADY) {
+    try { app.swapCache(); } catch (error) {}
+    finish("Offline cache updated successfully.", "The updated host is ready.");
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,19 +1,37 @@
 # wobkot
 
-Updated userland to use newer JSC bugs.
 
-| Console | Supported firmwares |
-|:---------:|:---------------------:|
-| PS4 | 9.00 - 14.02 |
-| PS5 | 3.00 - 13.60 |
+## Console Support
 
-# How to use
+| Console | Supported Firmwares | Usage Mode |
+|:-------:|:-------------------:|:----------:|
+| PS4 | 9.00 - 14.02 | Offline Cache |
+| PS5 | 3.00 - 13.60 | Online |
 
-- place payloads based on console:
-  - for ps5: `elfldr.elf` and `kexp.bin` in `src/ps5` folder.
-  - for ps4: `payload.bin` in `src/ps4` folder.
-- `py host.py`
-- open console web browser and type `https://{PC_IP}`
+## How to Use
+
+1. Place the required payloads in their respective console directories:
+   - **PS5:** Place `elfldr.elf` and `kexp.bin` in the `src/ps5` folder.
+   - **PS4:** Place `payload.bin` in the `src/ps4` folder.
+
+   **Important:** For PS4, make sure `payload.bin` is present in `src/ps4` before starting the host. If this file is missing, the offline cache process will fail and display a cache error in the console browser.
+
+2. Start the host:
+   ```bash
+   py host.py
+   ```
+
+3. Open the console's web browser and navigate to:
+   ```text
+   https://{PC_IP}
+   ```
+
+4. Follow the appropriate process for your console:
+   - **PS4:** The host automatically initializes the offline cache. Once the cache has been successfully created, the exploit can be accessed offline through the local host.
+   - **PS5:** The host bypasses the offline cache initialization page and proceeds directly to the online exploit entry point.
+
+**Note:** The offline cache feature is intended for PS4 only. PS5 continues to use the original online loading process.
+
 
 # References
 
