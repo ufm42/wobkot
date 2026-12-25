@@ -1,0 +1,18 @@
+CACHE MANIFEST
+# RUKOT AppCache manifest v2
+# Generated from make-manifest.sh
+
+index.html
+src/main.js
+src/misc.js
+src/userland.js
+src/kernel.js
+src/ps4/impl.js
+src/ps4/afterglow.js
+src/ps4/payload.bin
+
+FALLBACK:
+index.html index.html
+
+NETWORK:
+*

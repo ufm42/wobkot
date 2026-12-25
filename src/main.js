@@ -93,4 +93,30 @@ async function main() {
 }
 
 logger.init();
-main();
+
+const runButton = document.getElementById('run-button');
+const runStatus = document.getElementById('run-status');
+let runStarted = false;
+
+if (runButton) {
+  runButton.addEventListener('click', async () => {
+    if (runStarted) return;
+
+    runStarted = true;
+    runButton.disabled = true;
+    runButton.textContent = 'RUNNING...';
+    if (runStatus) runStatus.textContent = 'Выполняется exploit chain. Не закрывай браузер...';
+    logger.info('RUN pressed. Starting RUKOT...');
+
+    try {
+      await main();
+      runButton.textContent = 'FINISHED';
+      if (runStatus) runStatus.textContent = 'Цепочка RUKOT завершена. Проверь результат на консоли.';
+    } catch (error) {
+      const message = error && error.message ? error.message : String(error);
+      runButton.textContent = 'FAILED';
+      if (runStatus) runStatus.textContent = message;
+      logger.error(message);
+    }
+  });
+}
