@@ -13,7 +13,7 @@ body{padding:20px;background-image:linear-gradient(rgba(40,255,100,.025) 1px,tra
 .shell{max-width:1080px;margin:0 auto}
 .header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 18px}
 .brand{display:flex;align-items:center;gap:13px}
-.mark{width:50px;height:50px;display:grid;place-items:center;border:1px solid #3b9955;border-radius:12px;background:#081b0e;color:var(--green);font-size:25px;font-weight:bold;text-shadow:0 0 8px #42ff7966;box-shadow:0 0 10px #36ff7622,0 0 22px #36ff7618}
+.brand-logo{display:block;width:50px;height:50px;flex:0 0 50px;object-fit:contain;filter:drop-shadow(0 0 7px rgba(66,255,121,.22))}
 .brand-name{font-size:25px;font-weight:900;letter-spacing:4px;text-shadow:0 0 10px #42ff7930}
 .brand-sub{margin-top:4px;color:var(--green);font:10px Consolas,monospace;letter-spacing:2px}
 .build{padding:8px 11px;border:1px solid var(--line);border-radius:5px;color:var(--gold);font:11px Consolas,monospace}
@@ -46,14 +46,14 @@ h1 span{color:var(--green);text-shadow:0 0 20px #42ff7940}
 #console{display:block;width:100%;height:300px;margin:0;padding:17px 20px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#a8f5b8;background:#010503;font:12px/1.7 Consolas,"Courier New",monospace}
 .footer{display:flex;justify-content:space-between;gap:10px;padding:13px 19px;border-top:1px solid var(--line);color:#6e9277;font:10px Consolas,monospace}
 .footer strong{color:var(--gold);font-weight:normal}
-@media(max-width:640px){body{padding:11px 8px}.hero{padding:20px 15px}.header{margin-bottom:12px}.brand-name{font-size:21px}.build{font-size:9px}.metrics{grid-template-columns:1fr;gap:7px}.metric{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px}.metric-value{margin:0;text-align:right}.launch{grid-template-columns:1fr;gap:12px;padding:13px}#run-button{width:100%;min-width:0}.section-head{padding:12px 14px}#console{height:250px;padding:14px;font-size:11px}.footer{flex-direction:column}}
+@media(max-width:640px){body{padding:11px 8px}.hero{padding:20px 15px}.header{margin-bottom:12px}.brand-logo{width:43px;height:43px;flex-basis:43px}.brand-name{font-size:21px}.build{font-size:9px}.metrics{grid-template-columns:1fr;gap:7px}.metric{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px}.metric-value{margin:0;text-align:right}.launch{grid-template-columns:1fr;gap:12px;padding:13px}#run-button{width:100%;min-width:0}.section-head{padding:12px 14px}#console{height:250px;padding:14px;font-size:11px}.footer{flex-direction:column}}
 </style>
 <script src="src/main.js" defer></script>
 </head>
 <body>
 <main class="shell">
 <header class="header">
-<div class="brand"><div class="mark">λ</div><div><div class="brand-name">RUKOT</div><div class="brand-sub">MATRIX SYSTEM · GOLDHEN CONTROL</div></div></div>
+<div class="brand"><img class="brand-logo" src="meme.png" alt="RUKOT"><div><div class="brand-name">RUKOT</div><div class="brand-sub">MATRIX SYSTEM · GOLDHEN CONTROL</div></div></div>
 <div class="build">PS4 · WEBKIT HOST</div>
 </header>
 <section class="panel">
