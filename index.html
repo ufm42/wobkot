@@ -1,123 +1,81 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <meta name="color-scheme" content="dark">
-    <title>RUKOT | MATRIX × GOLDHEN</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #020704;
-        --panel: #07130b;
-        --line: #174b2b;
-        --green: #39ff78;
-        --green-soft: #9dffb8;
-        --gold: #d7ff54;
-        --muted: #83a88d;
-        --text: #e4ffe9;
-      }
-      * { box-sizing: border-box; }
-      html, body { min-height: 100%; margin: 0; }
-      body {
-        padding: 22px;
-        color: var(--text);
-        background:
-          radial-gradient(ellipse at 50% 0%, rgba(22,120,52,.20), transparent 58%),
-          linear-gradient(180deg, #030a05 0%, #010302 100%);
-        font-family: Arial, Helvetica, sans-serif;
-      }
-      .shell { width: 100%; max-width: 980px; margin: 0 auto; }
-      .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin: 4px 0 20px; }
-      .brand { display:flex; align-items:center; gap:13px; }
-      .logo {
-        width:48px; height:48px; display:flex; align-items:center; justify-content:center;
-        border:1px solid #287b43; border-radius:12px; color:var(--green);
-        background:#06170b; box-shadow:0 0 18px rgba(57,255,120,.12);
-        font-size:25px; font-weight:bold;
-      }
-      .wordmark { color:#f0fff2; font-size:24px; font-weight:800; letter-spacing:4px; }
-      .tagline { margin-top:4px; color:var(--green); font-size:10px; letter-spacing:2px; }
-      .version { padding:8px 11px; border:1px solid var(--line); border-radius:6px; color:var(--gold); font:11px Consolas,monospace; }
-      .panel { overflow:hidden; border:1px solid #1b6335; border-radius:13px; background:rgba(4,15,8,.96); box-shadow:0 0 34px rgba(21,180,69,.10), inset 0 0 30px rgba(22,100,45,.05); }
-      .hero { padding:30px; border-bottom:1px solid var(--line); }
-      .eyebrow { color:var(--gold); font: bold 11px Consolas,monospace; letter-spacing:3px; }
-      h1 { margin:13px 0 10px; color:#f2fff4; font-size:34px; line-height:1.15; text-shadow:0 0 18px rgba(57,255,120,.22); }
-      .lead { max-width:720px; margin:0; color:#a5c9ad; font-size:14px; line-height:1.65; }
-      .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-      .chip { padding:7px 10px; border:1px solid #205b34; border-radius:5px; background:#07190d; color:#a9e8b8; font:11px Consolas,monospace; }
-      .chip strong { color:var(--gold); font-weight:normal; }
-      .actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-top:25px; }
-      #run-button {
-        min-width:190px; padding:16px 30px; border:1px solid #b5ff56; border-radius:6px;
-        color:#071006; background:linear-gradient(180deg,#d9ff67,#91e52d);
-        font:bold 15px Arial,sans-serif; letter-spacing:4px; cursor:pointer;
-        box-shadow:0 0 20px rgba(174,255,63,.18);
-      }
-      #run-button:focus { outline:2px solid #efffae; outline-offset:3px; }
-      #run-button:disabled { opacity:.55; cursor:default; }
-      #run-status { color:#9dbba4; font:12px Consolas,monospace; line-height:1.5; }
-      .terminal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 20px; background:#061109; border-bottom:1px solid var(--line); }
-      .terminal-title { color:#c9f8d2; font:bold 12px Consolas,monospace; letter-spacing:1px; }
-      .terminal-state { color:var(--green); font:10px Consolas,monospace; letter-spacing:2px; }
-      #console {
-        display:block; width:100%; height:340px; margin:0; padding:19px 21px;
-        overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere;
-        color:#a8f5b8; background:#010503;
-        font:12px/1.7 Consolas,"Courier New",monospace;
-      }
-      .footer { display:flex; justify-content:space-between; gap:12px; padding:13px 20px; border-top:1px solid var(--line); color:#6f9979; font:10px Consolas,monospace; }
-      .footer b { color:var(--gold); font-weight:normal; }
-      @media(max-width:600px) {
-        body { padding:12px 9px; }
-        .wordmark { font-size:20px; }
-        .hero { padding:21px 16px; }
-        h1 { font-size:27px; }
-        .lead { font-size:13px; }
-        #console { height:270px; padding:15px; font-size:11px; }
-        .footer { flex-direction:column; }
-      }
-    </style>
-    <script src="src/main.js" defer></script>
-  </head>
-  <body>
-    <main class="shell">
-      <header class="topbar">
-        <div class="brand">
-          <div class="logo">λ</div>
-          <div>
-            <div class="wordmark">RUKOT</div>
-            <div class="tagline">MATRIX SYSTEM · GOLDHEN LOADER</div>
-          </div>
-        </div>
-        <div class="version">PS4 / WEBKIT</div>
-      </header>
-
-      <section class="panel">
-        <div class="hero">
-          <div class="eyebrow">WAKE UP, PLAYSTATION</div>
-          <h1>Enter the GoldHEN</h1>
-          <p class="lead">RUKOT WebKit jailbreak host. Нажми RUN, чтобы вручную начать exploit chain и загрузить payload.bin. Не закрывай браузер во время выполнения.</p>
-          <div class="chips">
-            <span class="chip"><strong>●</strong> MATRIX INTERFACE</span>
-            <span class="chip">GOLDHEN PAYLOAD</span>
-            <span class="chip">MANUAL LAUNCH</span>
-          </div>
-          <div class="actions">
-            <button id="run-button" type="button">RUN</button>
-            <span id="run-status" role="status" aria-live="polite">Ожидание команды пользователя.</span>
-          </div>
-        </div>
-        <div class="terminal-head">
-          <div class="terminal-title">›_ SYSTEM TERMINAL</div>
-          <div class="terminal-state">LIVE OUTPUT</div>
-        </div>
-        <pre id="console" role="log" aria-live="polite"></pre>
-        <div class="footer">
-          <span><b>RUKOT</b> · MATRIX × GOLDHEN</span>
-          <span>PS4 JAILBREAK HOST</span>
-        </div>
-      </section>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RUKOT — GoldHEN Control</title>
+<style>
+:root{color-scheme:dark;--bg:#030805;--panel:#07130c;--panel2:#0a1c10;--line:#245a32;--green:#42ff79;--mint:#b8ffca;--gold:#e2ff70;--muted:#82a58b;--white:#effff2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{padding:20px;background-image:linear-gradient(rgba(40,255,100,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(40,255,100,.025) 1px,transparent 1px),radial-gradient(ellipse at 50% -10%,#123b20 0,transparent 60%);background-size:28px 28px,28px 28px,auto}
+.shell{max-width:1080px;margin:0 auto}
+.header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 18px}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:50px;height:50px;display:grid;place-items:center;border:1px solid #3b9955;border-radius:12px;background:#081b0e;color:var(--green);font-size:25px;font-weight:bold;box-shadow:0 0 22px #36ff7622}
+.brand-name{font-size:25px;font-weight:900;letter-spacing:4px}
+.brand-sub{margin-top:4px;color:var(--green);font:10px Consolas,monospace;letter-spacing:2px}
+.build{padding:8px 11px;border:1px solid var(--line);border-radius:5px;color:var(--gold);font:11px Consolas,monospace}
+.panel{overflow:hidden;border:1px solid #28683a;border-radius:12px;background:rgba(4,15,8,.97);box-shadow:0 15px 50px #0009,0 0 30px #26d85b12}
+.hero{padding:28px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,#0b2012 0,#061009 60%,#0b180d 100%)}
+.eyebrow{color:var(--gold);font:11px Consolas,monospace;letter-spacing:3px}
+h1{margin:12px 0 9px;font-size:clamp(28px,5vw,40px);line-height:1.08;letter-spacing:-.7px}
+h1 span{color:var(--green);text-shadow:0 0 20px #42ff7940}
+.lead{max-width:760px;margin:0;color:#a9c8b0;font-size:14px;line-height:1.65}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.metric{min-width:0;padding:13px 14px;border:1px solid #1e5030;border-radius:7px;background:#06140b}
+.metric-label{color:#769a80;font:10px Consolas,monospace;letter-spacing:1.5px}
+.metric-value{margin-top:7px;color:var(--mint);font:13px Consolas,monospace;overflow-wrap:anywhere}
+.metric-value em{color:var(--gold);font-style:normal}
+.launch{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;margin-top:24px;padding:17px;border:1px solid #397d43;border-radius:9px;background:#07170b}
+#run-button{min-width:190px;padding:17px 30px;border:1px solid #dfff79;border-radius:6px;background:linear-gradient(180deg,#e7ff83,#a7e83c);color:#071006;font:bold 16px Arial,sans-serif;letter-spacing:4px;cursor:pointer;box-shadow:0 0 24px #c9ff4b22}
+#run-button:focus{outline:2px solid #f4ffc5;outline-offset:3px}
+#run-button:disabled{opacity:.62;cursor:default}
+.launch-copy{min-width:0}
+.launch-title{color:#eaffed;font:bold 13px Consolas,monospace}
+#run-status{display:block;margin-top:6px;color:#91b39a;font:12px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+.notice{margin-top:12px;color:#799982;font-size:11px;line-height:1.5}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 19px;border-bottom:1px solid var(--line);background:#07140b}
+.section-title{color:#d5ffdc;font:bold 12px Consolas,monospace;letter-spacing:1px}
+.live{color:var(--green);font:10px Consolas,monospace;letter-spacing:2px}
+.terminal-wrap{position:relative;background:#010503}
+.terminal-bar{display:flex;gap:6px;padding:11px 17px;border-bottom:1px solid #142b1a}
+.dot{width:7px;height:7px;border-radius:50%;background:#28643a}
+.terminal-label{margin-left:7px;color:#63866c;font:10px Consolas,monospace}
+#console{display:block;width:100%;height:300px;margin:0;padding:17px 20px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#a8f5b8;background:#010503;font:12px/1.7 Consolas,"Courier New",monospace}
+.footer{display:flex;justify-content:space-between;gap:10px;padding:13px 19px;border-top:1px solid var(--line);color:#6e9277;font:10px Consolas,monospace}
+.footer strong{color:var(--gold);font-weight:normal}
+@media(max-width:640px){body{padding:11px 8px}.hero{padding:20px 15px}.header{margin-bottom:12px}.brand-name{font-size:21px}.build{font-size:9px}.metrics{grid-template-columns:1fr;gap:7px}.metric{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px}.metric-value{margin:0;text-align:right}.launch{grid-template-columns:1fr;gap:12px;padding:13px}#run-button{width:100%;min-width:0}.section-head{padding:12px 14px}#console{height:250px;padding:14px;font-size:11px}.footer{flex-direction:column}}
+</style>
+<script src="src/main.js" defer></script>
+</head>
+<body>
+<main class="shell">
+<header class="header">
+<div class="brand"><div class="mark">λ</div><div><div class="brand-name">RUKOT</div><div class="brand-sub">MATRIX SYSTEM · GOLDHEN CONTROL</div></div></div>
+<div class="build">PS4 · WEBKIT HOST</div>
+</header>
+<section class="panel">
+<div class="hero">
+<div class="eyebrow">WELCOME TO THE REAL WORLD</div>
+<h1>GoldHEN <span>Launcher</span></h1>
+<p class="lead">Интерфейс ручного запуска RUKOT. Нажми RUN, чтобы начать исходную цепочку эксплойта и загрузить payload. Во время выполнения не закрывай браузер и не переключай страницу.</p>
+<div class="metrics">
+<div class="metric"><div class="metric-label">PLATFORM</div><div class="metric-value">PLAYSTATION 4</div></div>
+<div class="metric"><div class="metric-label">PAYLOAD</div><div class="metric-value"><em>GOLDHEN</em> · payload.bin</div></div>
+<div class="metric"><div class="metric-label">LAUNCH MODE</div><div class="metric-value">MANUAL / RUN</div></div>
+</div>
+<div class="launch">
+<button id="run-button" type="button">RUN</button>
+<div class="launch-copy"><div class="launch-title">READY WHEN YOU ARE</div><span id="run-status" role="status" aria-live="polite">Ожидание команды пользователя.</span></div>
+</div>
+<div class="notice">Важно: после перезагрузки консоли эксплойт необходимо запустить заново. Повторно не нажимай RUN во время выполнения.</div>
+</div>
+<div class="section-head"><div class="section-title">›_ EXECUTION CONSOLE</div><div class="live">● SYSTEM LOG</div></div>
+<div class="terminal-wrap"><div class="terminal-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="terminal-label">rukot://session/log</span></div><pre id="console" role="log" aria-live="polite"></pre></div>
+<div class="footer"><span><strong>RUKOT</strong> · MATRIX × GOLDHEN</span><span>PS4 JAILBREAK HOST</span></div>
+</section>
+</main>
+</body>
 </html>
