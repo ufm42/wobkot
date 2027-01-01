@@ -89,7 +89,7 @@ async function post_jailbreak() {
     elfldr.load();
 
     // make elfldr args
-    const make_krw_socket = function () {
+    const make_karw_socket = function () {
       const sock = make_socket(AF_INET6, SOCK_DGRAM);
 
       fhold(fget(sock));
@@ -110,7 +110,7 @@ async function post_jailbreak() {
     const payload_out = mem.alloc(4);
     const elfldr_args = mem.alloc(0x30);
 
-    [rwpair[0], rwpair[1]] = [make_krw_socket(), make_krw_socket()];
+    [rwpair[0], rwpair[1]] = [make_karw_socket(), make_karw_socket()];
 
     const master_in6p_outputopts = get_in6p_outputopts(rwpair[0]);
     const victim_in6p_outputopts = get_in6p_outputopts(rwpair[1]);

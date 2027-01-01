@@ -64,7 +64,7 @@ class Elf {
     this.exec_fd = fn.jitshm_create.invoke(this.name, this.map_size, prot);
     logger.debug(`exec_fd: ${this.exec_fd}`);
     if (this.exec_fd === -1) {
-      throw new SyscallError('Unablet to create JIT shared memory with rwx !!');
+      throw new SyscallError('Unable to create JIT shared memory with rwx !!');
     }
 
     this.map_addr = fn.mmap.invoke(this.map_addr, this.map_size, prot, flags, this.exec_fd, 0);
@@ -76,7 +76,7 @@ class Elf {
       throw new SyscallError(`Unable to name mapped memory ${this.map_addr} with size ${this.map_size} to ${this.name}`);
     }
 
-    logger.info(`${this.name} mapped into ${this.map_addr} size ${this.map_size} !!`);
+    logger.debug(`${this.name} mapped into ${this.map_addr} size ${this.map_size} !!`);
 
     // Parse program headers.
     for (let i = 0; i < this.ehdr.e_phnum; i++) {
@@ -116,7 +116,7 @@ class Elf {
 
     this.entry = this.map_addr.add(this.ehdr.e_entry);
 
-    logger.info(`${this.name} entry: ${this.entry}`);
+    logger.debug(`${this.name} entry: ${this.entry}`);
   }
 
   unload() {
