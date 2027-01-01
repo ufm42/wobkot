@@ -10,10 +10,11 @@ Updated userland to use newer JSC bugs.
 # How to use
 
 - place payloads based on console:
-  - for ps5: `elfldr.elf` and `kexp.bin` in `src/ps5` folder.
+  - for ps5: `elfldr-ps5.elf` (v0.28 or higher) in `src/ps5` folder.
   - for ps4: `payload.bin` in `src/ps4` folder.
-- `py host.py`
-- open console web browser and type `https://{PC_IP}`
+- accessed based on:
+  - if web browser is installed: run `py host.py` then open console web browser and type `https://{PC_IP}`.
+  - if web browser is not installed: run `py host.py` then `py fakedns.py` in another terminal, then set PS4/5 dns to `PC_IP` and open User Guide.
 
 # References
 

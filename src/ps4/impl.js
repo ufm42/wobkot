@@ -152,6 +152,14 @@ async function post_jailbreak() {
   kview(sysent_661_addr).setUint32(0x2c, sy_thrcnt, true);
 
   await load_bin();
+
+  if (fn.munmap.invoke(mapping_addr, size)) {
+    throw new SyscallError(`Unable to munmap !!`);
+  }
+
+  if (fn.close.invoke(exec_fd) === -1) {
+    throw new SyscallError(`Unable to close fd ${exec_fd} !!`);
+  }
 }
 
 async function load_bin() {
@@ -723,7 +731,7 @@ const impl_map = {
       },
       get wk_PUSH_QWORD_PTR_RBX_JMP_QWORD_PTR_RAX() {
         return webkit_base.add(0x25d6998);
-      }
+      },
     },
     0x50: {
       k_kl_lock: 0xe6c20,
